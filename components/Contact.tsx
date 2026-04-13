@@ -58,7 +58,7 @@ export default function Contact() {
       formDataToSend.append("timestamp", new Date().toISOString());
 
       const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbyVlpXTzexyJKHX8MCpmV3X0atnL1pLrcaZOA1iKhmmAB60vXL0szaL5mH4DzWrsEot8A/exec",
+        "https://script.google.com/macros/s/AKfycbw5gmAGkl7mOaUH_JeHVPLgqGi7Q0ObOftAfLq2TnEZxWZworimX7DX9ZTDEZEKNJGM/exec",
         {
           method: "POST",
           mode: "no-cors",
@@ -180,6 +180,7 @@ export default function Contact() {
                   <option value="social-media">Social Media Management</option>
                   <option value="influencer">Influencer Marketing</option>
                   <option value="branding">Branding</option>
+                  <option value="gstservices">GST Services</option>
                 </select>
               </div>
 
@@ -306,7 +307,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Office</h4>
-                    <p className="text-gray-400">Kharar, Punjab 140301, India</p>
+                    <p className="text-gray-400">
+                      Kharar, Punjab 140301, India
+                    </p>
                   </div>
                 </div>
               </div>
