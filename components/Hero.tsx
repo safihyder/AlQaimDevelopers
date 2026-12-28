@@ -222,7 +222,7 @@ export default function Hero({ onSelectSection }: HeroProps) {
     <section
       id="home"
       ref={heroRef}
-      className="relative h-screen w-full flex flex-col items-center justify-center text-center overflow-hidden bg-linear-to-b from-[#060918] via-[#0a1433] to-[#0d1b45] px-4"
+      className="relative h-screen w-full flex flex-col items-center justify-between text-center overflow-hidden bg-linear-to-b from-[#060918] via-[#0a1433] to-[#0d1b45] px-4 py-4 sm:py-6"
     >
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -232,8 +232,8 @@ export default function Hero({ onSelectSection }: HeroProps) {
         <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#060918]/40 to-[#060918]"></div>
       </div>
 
-      {/* Floating Auto-Rotating Review Bar Above Centered Logo */}
-      <div className="absolute top-4 sm:top-7 inset-x-0 z-10 flex justify-center px-4">
+      {/* Auto-Rotating Review Bar Above Centered Logo */}
+      <div className="relative z-30 w-full flex justify-center shrink-0">
         <button
           type="button"
           onClick={() => onSelectSection("testimonials")}
@@ -268,7 +268,7 @@ export default function Hero({ onSelectSection }: HeroProps) {
       </div>
 
       {/* Centered Clickable Logo + Revolving Ring */}
-      <div className="relative z-10 flex items-center justify-center">
+      <div className="relative z-10 flex-1 flex items-center justify-center w-full">
         <button
           type="button"
           onClick={() => setIsMenuOpen(true)}
@@ -349,8 +349,8 @@ export default function Hero({ onSelectSection }: HeroProps) {
         </button>
       </div>
 
-      {/* Typewriter Brand Title (Positioned at bottom so logo stays dead-center) */}
-      <div className="absolute bottom-6 sm:bottom-10 inset-x-0 z-10 px-4 text-center pointer-events-none select-none">
+      {/* Typewriter Brand Title */}
+      <div className="relative z-30 w-full text-center pointer-events-none select-none shrink-0">
         <h1 className="font-display text-xl sm:text-3xl md:text-4xl font-extrabold tracking-wide cyan-gradient min-h-[2.25rem] flex items-center justify-center">
           <span>{typedTitle}</span>
           <span className="inline-block w-0.5 h-5 sm:h-8 bg-cyan-400 ml-1.5 animate-pulse" />
