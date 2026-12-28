@@ -99,26 +99,25 @@ export default function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-20 bg-linear-to-b from-black via-gray-950 to-black"
+      className="py-12 sm:py-16 lg:py-20 bg-linear-to-b from-[#0d1b45] via-[#0a1433] to-[#060918]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 contact-content">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-linear-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">
-            Let's Work Together
+        <div className="text-center mb-10 sm:mb-14 contact-content">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-3 cyan-gradient">
+            Let&apos;s Work Together
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Ready to take your business to the next level? Get in touch with us
-            today!
+          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+            Ready to launch? Drop us a quick message.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Form */}
           <div className="contact-content">
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="space-y-6 bg-gray-900/50 backdrop-blur-sm p-8 rounded-2xl border border-yellow-500/20"
+              className="space-y-5 glass-card p-5 sm:p-8 rounded-2xl border border-cyan-400/25"
             >
               <div>
                 <label
@@ -134,7 +133,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-black/50 border border-gray-700 text-white rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all duration-200"
+                  className="w-full px-4 py-3 bg-[#060918]/60 border border-white/15 text-white rounded-lg focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-200"
                   placeholder="John Doe"
                 />
               </div>
@@ -153,7 +152,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-black/50 border border-gray-700 text-white rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all duration-200"
+                  className="w-full px-4 py-3 bg-[#060918]/60 border border-white/15 text-white rounded-lg focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-200"
                   placeholder="john@example.com"
                 />
               </div>
@@ -171,7 +170,7 @@ export default function Contact() {
                   value={formData.service}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-black/50 border border-gray-700 text-white rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all duration-200"
+                  className="w-full px-4 py-3 bg-[#060918]/60 border border-white/15 text-white rounded-lg focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-200"
                 >
                   <option value="">Select a service</option>
                   <option value="web-development">Web Development</option>
@@ -198,7 +197,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 bg-black/50 border border-gray-700 text-white rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all duration-200"
+                  className="w-full px-4 py-3 bg-[#060918]/60 border border-white/15 text-white rounded-lg focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all duration-200"
                   placeholder="Tell us about your project..."
                 />
               </div>
@@ -206,9 +205,9 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200 ${isSubmitting
+                className={`w-full px-6 py-3 sm:py-3.5 rounded-lg text-sm sm:text-base font-semibold transition-all duration-200 ${isSubmitting
                   ? "bg-gray-600 text-gray-300 cursor-not-allowed"
-                  : "bg-linear-to-r from-yellow-500 via-yellow-600 to-yellow-700 text-black hover:shadow-lg hover:shadow-yellow-500/50 transform hover:scale-105"
+                  : "bg-linear-to-r from-cyan-400 via-sky-400 to-blue-500 text-slate-950 hover:shadow-lg hover:shadow-cyan-400/40 transform hover:scale-105"
                   }`}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
@@ -232,17 +231,17 @@ export default function Contact() {
           </div>
 
           {/* Contact Information */}
-          <div className="contact-content space-y-8">
-            <div className="bg-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
-              <h3 className="text-2xl font-bold mb-6 text-yellow-500">
+          <div className="contact-content space-y-6 sm:space-y-8">
+            <div className="glass-card rounded-2xl p-5 sm:p-8 border border-cyan-400/25">
+              <h3 className="font-display text-xl sm:text-2xl font-bold mb-5 text-cyan-300">
                 Get In Touch
               </h3>
 
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="shrink-0 w-12 h-12 bg-linear-to-r from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center">
+                  <div className="shrink-0 w-12 h-12 bg-linear-to-r from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
                     <svg
-                      className="w-6 h-6 text-black"
+                      className="w-6 h-6 text-slate-950"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -262,9 +261,9 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="shrink-0 w-12 h-12 bg-linear-to-r from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center">
+                  <div className="shrink-0 w-12 h-12 bg-linear-to-r from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
                     <svg
-                      className="w-6 h-6 text-black"
+                      className="w-6 h-6 text-slate-950"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -284,9 +283,9 @@ export default function Contact() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="shrink-0 w-12 h-12 bg-linear-to-r from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center">
+                  <div className="shrink-0 w-12 h-12 bg-linear-to-r from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
                     <svg
-                      className="w-6 h-6 text-black"
+                      className="w-6 h-6 text-slate-950"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -316,10 +315,10 @@ export default function Contact() {
             </div>
 
             {/* Social Media Links */}
-            <div className="bg-linear-to-br from-yellow-500 via-yellow-600 to-yellow-700 rounded-2xl p-8 text-black">
-              <h3 className="text-2xl font-bold mb-4">Follow Us</h3>
-              <p className="mb-6 text-black/80">
-                Stay connected with us on social media
+            <div className="bg-linear-to-br from-cyan-400 via-sky-500 to-blue-600 rounded-2xl p-5 sm:p-8 text-slate-950 shadow-lg shadow-cyan-500/20">
+              <h3 className="font-display text-xl sm:text-2xl font-bold mb-2">Follow Us</h3>
+              <p className="mb-5 text-sm sm:text-base text-slate-900/80">
+                Connect with us directly
               </p>
               <div className="flex space-x-4">
                 {/* WhatsApp */}
@@ -327,50 +326,54 @@ export default function Contact() {
                   href="https://wa.me/917889416049"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-black/20 rounded-lg flex items-center justify-center hover:bg-black/30 transition-all duration-200 backdrop-blur-sm group"
+                  className="w-12 h-12 bg-black/20 rounded-lg flex items-center justify-center hover:bg-black/30 transition-all duration-200 backdrop-blur-sm group text-white"
                   aria-label="WhatsApp"
                 >
-                  <Image
-                    src="/whatsapp.png"
-                    alt="WhatsApp"
-                    width={30}
-                    height={30}
-                    className="group-hover:scale-110 transition-transform"
-                  />
+                  <svg
+                    className="w-6 h-6 group-hover:scale-110 transition-transform"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.07.13.07.72-.17 1.4z" />
+                  </svg>
                 </a>
 
                 {/* Instagram */}
-                {/* <a
-                  href="https://instagram.com/alqaimdevelopers"
+                <a
+                  href="https://www.instagram.com/developers.alqaim/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-black/20 rounded-lg flex items-center justify-center hover:bg-black/30 transition-all duration-200 backdrop-blur-sm group"
+                  className="w-12 h-12 bg-black/20 rounded-lg flex items-center justify-center hover:bg-black/30 transition-all duration-200 backdrop-blur-sm group text-white"
                   aria-label="Instagram"
                 >
-                  <Image
-                    src="/instagram.png"
-                    alt="Instagram"
-                    width={50}
-                    height={50}
-                    className="group-hover:scale-110 transition-transform"
-                  />
-                </a> */}
+                  <svg
+                    className="w-6 h-6 group-hover:scale-110 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    viewBox="0 0 24 24"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
 
                 {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/sayeed-irfan-813307298?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-black/20 rounded-lg flex items-center justify-center hover:bg-black/30 transition-all duration-200 backdrop-blur-sm group"
+                  className="w-12 h-12 bg-black/20 rounded-lg flex items-center justify-center hover:bg-black/30 transition-all duration-200 backdrop-blur-sm group text-white"
                   aria-label="LinkedIn"
                 >
-                  <Image
-                    src="/linkedin.png"
-                    alt="LinkedIn"
-                    width={30}
-                    height={30}
-                    className="group-hover:scale-110 transition-transform"
-                  />
+                  <svg
+                    className="w-6 h-6 group-hover:scale-110 transition-transform"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
                 </a>
               </div>
             </div>

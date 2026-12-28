@@ -48,9 +48,9 @@ export default function ServiceDetails({
         "Custom websites and web applications built with modern technologies for optimal performance and user experience.",
       iconSrc: "/webdev.png",
       iconAlt: "Web Development",
-      gradient: "from-yellow-500 to-yellow-600",
-      borderColor: "border-yellow-500/20",
-      iconBg: "bg-yellow-500/10",
+      gradient: "from-cyan-400 to-blue-500",
+      borderColor: "border-cyan-400/25",
+      iconBg: "bg-cyan-400/10",
       features: [
         "Responsive Design",
         "SEO Optimization",
@@ -103,7 +103,7 @@ export default function ServiceDetails({
         "Eye-catching visual designs that communicate your brand message and captivate your audience.",
       iconSrc: "/graphic-design.png",
       iconAlt: "Graphic Designing",
-      gradient: "from-gray-400 to-gray-500",
+      gradient: "from-sky-400 to-blue-600",
       borderColor: "border-gray-400/20",
       iconBg: "bg-gray-400/10",
       features: [
@@ -158,9 +158,9 @@ export default function ServiceDetails({
         "Strategic marketing campaigns that drive traffic, generate leads, and boost your online presence.",
       iconSrc: "/marketing.png",
       iconAlt: "Digital Marketing",
-      gradient: "from-yellow-400 to-yellow-600",
-      borderColor: "border-yellow-400/20",
-      iconBg: "bg-yellow-400/10",
+      gradient: "from-sky-400 to-indigo-500",
+      borderColor: "border-sky-400/25",
+      iconBg: "bg-sky-400/10",
       features: [
         "SEO Optimization",
         "PPC Advertising",
@@ -213,7 +213,7 @@ export default function ServiceDetails({
         "Comprehensive social media strategies to engage your audience and build a strong community.",
       iconSrc: "/social-media.png",
       iconAlt: "Social Media Management",
-      gradient: "from-gray-300 to-gray-500",
+      gradient: "from-cyan-400 to-blue-500",
       borderColor: "border-gray-300/20",
       iconBg: "bg-gray-300/10",
       features: [
@@ -268,9 +268,9 @@ export default function ServiceDetails({
         "Connect with the right influencers to amplify your brand reach and drive authentic engagement.",
       iconSrc: "/influencer.png",
       iconAlt: "Influencer Marketing",
-      gradient: "from-yellow-500 to-yellow-700",
-      borderColor: "border-yellow-500/20",
-      iconBg: "bg-yellow-500/10",
+      gradient: "from-blue-400 to-sky-500",
+      borderColor: "border-cyan-400/25",
+      iconBg: "bg-cyan-400/10",
       features: [
         "Influencer Research",
         "Campaign Strategy",
@@ -323,7 +323,7 @@ export default function ServiceDetails({
         "Complete brand identity solutions that make your business stand out and resonate with your target audience.",
       iconSrc: "/branding.png",
       iconAlt: "Branding",
-      gradient: "from-gray-400 to-gray-600",
+      gradient: "from-sky-400 to-blue-500",
       borderColor: "border-gray-400/20",
       iconBg: "bg-gray-400/10",
       features: [
@@ -378,9 +378,9 @@ export default function ServiceDetails({
         "Comprehensive GST solutions including registration, return filing, and compliance management for your business.",
       iconSrc: "/gst.png",
       iconAlt: "GST Services",
-      gradient: "from-yellow-400 to-yellow-700",
-      borderColor: "border-yellow-500/20",
-      iconBg: "bg-yellow-500/10",
+      gradient: "from-cyan-400 to-sky-400",
+      borderColor: "border-cyan-400/25",
+      iconBg: "bg-cyan-400/10",
       features: [
         "GST Registration & Cancellation",
         "GST Return Filing (GSTR-1, 3B, 9, 9C)",
@@ -471,19 +471,19 @@ export default function ServiceDetails({
     >
       <div
         ref={contentRef}
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gray-900 rounded-2xl shadow-2xl"
+        className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto glass-card rounded-2xl shadow-2xl border border-cyan-400/30"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
-          className={`relative p-8 bg-linear-to-r ${selectedService.gradient} rounded-t-2xl`}
+          className={`relative p-5 sm:p-8 bg-linear-to-r ${selectedService.gradient} rounded-t-2xl`}
         >
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors"
           >
             <svg
-              className="w-8 h-8"
+              className="w-6 h-6 sm:w-8 sm:h-8"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -497,21 +497,21 @@ export default function ServiceDetails({
             </svg>
           </button>
 
-          <div className="flex items-center space-x-6">
-            <div className="w-20 h-20  rounded-2xl flex items-center justify-center backdrop-blur-sm">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:space-x-6 pr-8">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center backdrop-blur-sm shrink-0">
               <Image
                 src={selectedService.iconSrc}
                 alt={selectedService.iconAlt}
-                width={100}
-                height={100}
-                className="w-70 h-70 object-contain"
+                width={80}
+                height={80}
+                className="w-full h-full object-contain"
               />
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-white mb-2">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-white mb-1.5">
                 {selectedService.title}
               </h2>
-              <p className="text-white/90 text-lg">
+              <p className="text-white/90 text-sm sm:text-base">
                 {selectedService.description}
               </p>
             </div>
@@ -519,11 +519,11 @@ export default function ServiceDetails({
         </div>
 
         {/* Content */}
-        <div className="p-8 space-y-8">
+        <div className="p-5 sm:p-8 space-y-6 sm:space-y-8">
           {/* Features & Benefits */}
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-3 flex items-center">
                 <span
                   className={`w-2 h-8 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
                 ></span>
@@ -533,7 +533,7 @@ export default function ServiceDetails({
                 {selectedService.features.map((feature, index) => (
                   <li key={index} className="flex items-center text-gray-300">
                     <svg
-                      className="w-5 h-5 text-yellow-500 mr-3 shrink-0"
+                      className="w-5 h-5 text-cyan-400 mr-3 shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -550,9 +550,9 @@ export default function ServiceDetails({
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-3 flex items-center">
                 <span
-                  className={`w-2 h-8 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
+                  className={`w-2 h-6 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
                 ></span>
                 Benefits
               </h3>
@@ -560,7 +560,7 @@ export default function ServiceDetails({
                 {selectedService.benefits.map((benefit, index) => (
                   <li key={index} className="flex items-center text-gray-300">
                     <svg
-                      className="w-5 h-5 text-gray-400 mr-3 shrink-0"
+                      className="w-5 h-5 text-sky-400 mr-3 shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -579,13 +579,13 @@ export default function ServiceDetails({
 
           {/* Process */}
           <div>
-            <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-4 flex items-center">
               <span
-                className={`w-2 h-8 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
+                className={`w-2 h-6 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
               ></span>
               Our Process
             </h3>
-            <div className="grid md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
               {selectedService.process.map((step, index) => (
                 <div key={index} className="text-center">
                   <div
@@ -602,9 +602,9 @@ export default function ServiceDetails({
           {/* Technologies & Pricing */}
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-3 flex items-center">
                 <span
-                  className={`w-2 h-8 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
+                  className={`w-2 h-6 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
                 ></span>
                 Technologies
               </h3>
@@ -669,7 +669,7 @@ export default function ServiceDetails({
                 <div className="flex justify-between items-center py-4">
                   <div className="flex items-center">
                     <svg
-                      className="w-8 h-8 text-yellow-500 mr-4 shrink-0"
+                      className="w-8 h-8 text-cyan-400 mr-4 shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -690,21 +690,21 @@ export default function ServiceDetails({
           </div>
 
           {/* Duration & Deliverables */}
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-2 flex items-center">
                 <span
-                  className={`w-2 h-8 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
+                  className={`w-2 h-6 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
                 ></span>
                 Duration
               </h3>
-              <p className="text-3xl font-bold text-white">
+              <p className="text-xl sm:text-2xl font-bold text-white">
                 {selectedService.duration}
               </p>
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-3 flex items-center">
                 <span
                   className={`w-2 h-8 bg-linear-to-b ${selectedService.gradient} rounded-full mr-3`}
                 ></span>
@@ -714,7 +714,7 @@ export default function ServiceDetails({
                 {selectedService.deliverables.map((deliverable, index) => (
                   <li key={index} className="flex items-center text-gray-300">
                     <svg
-                      className="w-4 h-4 text-yellow-500 mr-2 shrink-0"
+                      className="w-4 h-4 text-cyan-400 mr-2 shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -734,7 +734,7 @@ export default function ServiceDetails({
           {/* CTA Buttons */}
           {/* <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-700">
             <button
-              className={`flex-1 px-8 py-4 bg-linear-to-r ${selectedService.gradient} text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-yellow-500/25 transition-all duration-300 transform hover:scale-105`}
+              className={`flex-1 px-8 py-4 bg-linear-to-r ${selectedService.gradient} text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-cyan-400/25 transition-all duration-300 transform hover:scale-105`}
             >
               Get Started Now
             </button>

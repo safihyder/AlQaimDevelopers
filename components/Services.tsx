@@ -10,35 +10,39 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Services() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [selectedServiceId, setSelectedServiceId] = useState<number | null>(
     null
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
+    const pinEl = pinRef.current;
+    const track = trackRef.current;
+    if (!pinEl || !track) return;
+
     const ctx = gsap.context(() => {
+      const getScrollDistance = () =>
+        Math.max(0, track.scrollWidth - window.innerWidth + 48);
+
       gsap.fromTo(
-        ".service-card",
+        track,
+        { x: 0 },
         {
-          opacity: 0,
-          y: 100,
-          scale: 0.8,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: "power3.out",
+          x: () => -getScrollDistance(),
+          ease: "none",
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
+            trigger: pinEl,
+            pin: pinEl,
+            scrub: 1,
+            start: "top top",
+            end: () => `+=${Math.max(300, getScrollDistance())}`,
+            invalidateOnRefresh: true,
           },
         }
       );
+      ScrollTrigger.refresh();
     }, sectionRef);
 
     return () => ctx.revert();
@@ -58,72 +62,72 @@ export default function Services() {
     {
       title: "Web Development",
       description:
-        "Custom websites and web applications built with modern technologies for optimal performance and user experience.",
+        "Fast, responsive websites and web apps engineered for performance.",
       iconSrc: "/webdev.png",
       iconAlt: "Web Development",
-      gradient: "from-yellow-500 to-yellow-600",
-      borderColor: "border-yellow-500/20",
-      iconBg: "bg-yellow-500/10",
+      gradient: "from-cyan-400 to-blue-500",
+      borderColor: "border-cyan-400/25",
+      iconBg: "bg-cyan-400/10",
     },
     {
       title: "Graphic Designing",
       description:
-        "Eye-catching visual designs that communicate your brand message and captivate your audience.",
+        "Bold visual assets that communicate your brand at a glance.",
       iconSrc: "/graphic-design.png",
       iconAlt: "Graphic Designing",
-      gradient: "from-gray-400 to-gray-500",
-      borderColor: "border-gray-400/20",
-      iconBg: "bg-gray-400/10",
+      gradient: "from-sky-400 to-blue-600",
+      borderColor: "border-sky-400/25",
+      iconBg: "bg-sky-400/10",
     },
     {
       title: "Digital Marketing",
       description:
-        "Strategic marketing campaigns that drive traffic, generate leads, and boost your online presence.",
+        "Targeted ad funnels that drive traffic, leads, and growth.",
       iconSrc: "/marketing.png",
       iconAlt: "Digital Marketing",
-      gradient: "from-yellow-400 to-yellow-600",
-      borderColor: "border-yellow-400/20",
-      iconBg: "bg-yellow-400/10",
+      gradient: "from-sky-400 to-indigo-500",
+      borderColor: "border-sky-400/25",
+      iconBg: "bg-sky-400/10",
     },
     {
       title: "Social Media Management",
       description:
-        "Comprehensive social media strategies to engage your audience and build a strong community.",
+        "Consistent content and strategy to grow an active community.",
       iconSrc: "/social-media.png",
       iconAlt: "Social Media Management",
-      gradient: "from-gray-300 to-gray-500",
-      borderColor: "border-gray-300/20",
-      iconBg: "bg-gray-300/10",
+      gradient: "from-cyan-400 to-blue-500",
+      borderColor: "border-cyan-400/25",
+      iconBg: "bg-cyan-400/10",
     },
     {
       title: "Influencer Marketing",
       description:
-        "Connect with the right influencers to amplify your brand reach and drive authentic engagement.",
+        "Authentic creator partnerships that amplify your brand reach.",
       iconSrc: "/influencer.png",
       iconAlt: "Influencer Marketing",
-      gradient: "from-yellow-500 to-yellow-700",
-      borderColor: "border-yellow-500/20",
-      iconBg: "bg-yellow-500/10",
+      gradient: "from-blue-400 to-sky-500",
+      borderColor: "border-blue-400/25",
+      iconBg: "bg-blue-400/10",
     },
     {
       title: "Branding",
       description:
-        "Complete brand identity solutions that make your business stand out and resonate with your target audience.",
+        "Complete identity systems that make your business unforgettable.",
       iconSrc: "/branding.png",
       iconAlt: "Branding",
-      gradient: "from-gray-400 to-gray-600",
-      borderColor: "border-gray-400/20",
-      iconBg: "bg-gray-400/10",
+      gradient: "from-sky-400 to-blue-500",
+      borderColor: "border-blue-400/25",
+      iconBg: "bg-blue-400/10",
     },
     {
       title: "GST Services",
       description:
-        "Comprehensive GST solutions including registration, return filing, and compliance management for your business.",
+        "Streamlined GST registration, return filing, and compliance.",
       iconSrc: "/gst.png",
       iconAlt: "GST Services",
-      gradient: "from-yellow-400 to-yellow-700",
-      borderColor: "border-yellow-500/20",
-      iconBg: "bg-yellow-500/10",
+      gradient: "from-cyan-400 to-sky-400",
+      borderColor: "border-cyan-400/25",
+      iconBg: "bg-cyan-400/10",
     },
   ];
 
@@ -131,49 +135,61 @@ export default function Services() {
     <section
       id="services"
       ref={sectionRef}
-      className="py-20 bg-linear-to-b from-black via-gray-950 to-black"
+      className="min-h-screen overflow-x-hidden bg-linear-to-b from-[#0d1b45] via-[#0a1433] to-[#060918]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-linear-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">
-            Our Services
-          </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Comprehensive digital solutions tailored to elevate your business to
-            new heights
-          </p>
+      <div
+        ref={pinRef}
+        className="min-h-screen flex flex-col justify-center pt-16 pb-12 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-12">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
+              What We Do
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight mt-2 mb-2 cyan-gradient">
+              Our Services
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+              Scroll down to glide through our services.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className={`service-card group relative bg-gray-900/50 backdrop-blur-sm rounded-2xl p-8 hover:bg-gray-900 shadow-lg hover:shadow-2xl hover:shadow-yellow-500/20 transition-all duration-300 border ${service.borderColor} overflow-hidden`}
-            >
+        <div className="w-full overflow-hidden">
+          <div
+            ref={trackRef}
+            className="flex flex-nowrap gap-5 sm:gap-7 px-6 sm:px-12 w-max will-change-transform"
+          >
+            {services.map((service, index) => (
+              <div
+                key={index}
+                onClick={() => handleServiceClick(index)}
+                className={`service-card group relative glass-card rounded-2xl p-5 sm:p-7 w-[78vw] sm:w-[320px] md:w-[340px] shrink-0 shadow-lg hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-400/20 transition-transform duration-300 border ${service.borderColor} overflow-hidden cursor-pointer`}
+              >
               {/* Gradient Background on Hover */}
               <div
                 className={`absolute inset-0 bg-linear-to-br ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
               ></div>
 
               <div className="relative z-10">
-                <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full ${service.iconBg} border ${service.borderColor} flex items-center justify-center overflow-hidden p-1.5 mb-3.5 group-hover:scale-110 transition-transform duration-300`}>
                   <Image
                     src={service.iconSrc}
                     alt={service.iconAlt}
-                    width={64}
-                    height={64}
-                    className="w-16 h-16 object-contain"
+                    width={36}
+                    height={36}
+                    className="w-full h-full object-contain rounded-full"
                   />
                 </div>
-                <h3 className="text-2xl font-bold mb-3 text-white">
+                <h3 className="font-display text-lg sm:text-xl font-bold mb-2 text-white">
                   {service.title}
                 </h3>
-                <p className="text-gray-400 leading-relaxed">
+                <p className="text-sm text-slate-300 leading-relaxed">
                   {service.description}
                 </p>
                 <button
                   onClick={() => handleServiceClick(index)}
-                  className={`mt-6 inline-flex items-center text-transparent bg-linear-to-r ${service.gradient} bg-clip-text font-semibold group-hover:translate-x-2 transition-transform duration-300 cursor-pointer`}
+                  className={`mt-4 inline-flex items-center text-sm text-transparent bg-linear-to-r ${service.gradient} bg-clip-text font-semibold group-hover:translate-x-2 transition-transform duration-300 cursor-pointer`}
                 >
                   Learn More
                   <svg
@@ -196,8 +212,9 @@ export default function Services() {
               <div
                 className={`absolute top-0 right-0 w-20 h-20 bg-linear-to-br ${service.gradient} opacity-10 blur-2xl rounded-full -translate-y-10 translate-x-10`}
               ></div>
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
